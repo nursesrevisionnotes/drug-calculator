@@ -9,6 +9,7 @@ button { background: #00796b; color: white; border: none; border-radius: 8px; }
 </style>
 <h2>Drug Calculation Practice</h2>
 <p><b>For study only, not for real patients.</b></p>
+<button onclick="randomQuestion()">Random question</button><br>
 Drug name <input id="drug">
 Prescribed dose <input id="dose" type="number">
 <select id="doseUnit"><option value="1">mg</option><option value="1000">g</option><option value="0.001">mcg</option></select><br>
@@ -19,6 +20,17 @@ Your answer (mL) <input id="answer" type="number">
 <button onclick="check()">Check</button>
 <p id="result"></p>
 <script>
+function pick(list) {
+  return list[Math.floor(Math.random() * list.length)];
+}
+function randomQuestion() {
+  drug.value = "Practice drug";
+  have.value = pick([250, 500, 1000]);
+  dose.value = have.value * pick([0.2, 0.4, 0.5, 0.8]);
+  volume.value = pick([5, 10, 20]);
+  doseUnit.value = haveUnit.value = "1";
+  answer.value = result.textContent = "";
+}
 function check() {
   const p = dose.value * doseUnit.value;
   const h = have.value * haveUnit.value;
@@ -29,7 +41,8 @@ function check() {
   }
   const correct = p / h * v;
   const right = Math.abs(answer.value - correct) <= correct * 0.01;
-  result.textContent = (right ? "Correct! " : "Not quite. ") + drug.value + ": " +
+  result.textContent = (right ? "Correct! " : "Not quite. ") +
+    (drug.value ? drug.value + ": " : "") +
     p + " mg ÷ " + h + " mg × " + v + " mL = " + Number(correct.toFixed(3)) + " mL";
 }
 </script>
