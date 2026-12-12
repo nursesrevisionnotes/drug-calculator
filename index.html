@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drug Calculation Practice</title>
+<style>
+body { font-family: Arial; background: #eef7f7; padding: 20px; max-width: 400px; margin: auto; }
+input, select, button { font-size: 16px; padding: 8px; margin: 4px 0 12px; }
+input { width: 95%; }
+button { background: #00796b; color: white; border: none; border-radius: 8px; }
+</style>
+<h2>Drug Calculation Practice</h2>
+<p><b>For study only, not for real patients.</b></p>
+Drug name <input id="drug">
+Prescribed dose <input id="dose" type="number">
+<select id="doseUnit"><option value="1">mg</option><option value="1000">g</option><option value="0.001">mcg</option></select><br>
+Amount you have <input id="have" type="number">
+<select id="haveUnit"><option value="1">mg</option><option value="1000">g</option><option value="0.001">mcg</option></select><br>
+Total volume after dilution (mL) <input id="volume" type="number">
+Your answer (mL) <input id="answer" type="number">
+<button onclick="check()">Check</button>
+<p id="result"></p>
+<script>
+function check() {
+  const p = dose.value * doseUnit.value;
+  const h = have.value * haveUnit.value;
+  const v = Number(volume.value);
+  if (!(p > 0 && h > 0 && v > 0 && answer.value)) {
+    result.textContent = "Please fill in the numbers, all above zero.";
+    return;
+  }
+  const correct = p / h * v;
+  const right = Math.abs(answer.value - correct) <= correct * 0.01;
+  result.textContent = (right ? "Correct! " : "Not quite. ") + drug.value + ": " +
+    p + " mg ÷ " + h + " mg × " + v + " mL = " + Number(correct.toFixed(3)) + " mL";
+}
+</script>
